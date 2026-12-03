@@ -3,40 +3,31 @@
 <head>
 <meta charset="utf-8">
 <title>Ősborókás</title>
- <style>
-	#map {
-    margin: 0 auto;
-    height: 600px;
-    width: 90%;
-    border: 3px solid black;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
-</style>
 </head>
 <body>
 
 <H1>Csévharaszt és az ősborókás helye.</H1>
 <div id="map"></div>
-  <gmp-map
+ <gmp-map
     center="47.285785, 19.417221"
-    zoom="14"
+    zoom="15"
     map-id="DEMO_MAP_ID"
 	style="height: 500px"
 	>
-	<gmp-advanced-marker
+	<!--<gmp-advanced-marker
 position="47.285785, 19.417221"
-title="CSévharaszt ősborókás"></gmp-advanced-marker>
+title="CSévharaszt ősborókás"></gmp-advanced-marker> -->
 </gmp-map>
 
 <script>
-async function init(): Promise<void> {
+async function init() {
     // Request the needed libraries.
     const [{ AdvancedMarkerElement }] = await Promise.all([
         google.maps.importLibrary('marker'),
         google.maps.importLibrary('maps'),
     ]);
     // Get the gmp-map element.
-    const mapElement = document.querySelector('gmp-map')!;
+    const mapElement = document.querySelector('gmp-map');
 
     // Get the inner map.
     const innerMap = mapElement.innerMap;
@@ -46,11 +37,11 @@ async function init(): Promise<void> {
         mapTypeControl: false,
     });
 
-    // Add a marker positioned at the map center (Uluru).
+    // Add a marker positioned at the map center ().
     new AdvancedMarkerElement({
         map: innerMap,
         position: mapElement.center,
-        title: 'Csévharaszt/ősborókás',
+        title: 'Csévharaszt/Ősborókás',
     });
 }
 void init();
