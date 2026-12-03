@@ -23,14 +23,14 @@
 function initMap() {
 
   const pozicio = {
-    lat: 47.5371191,
-    lng: 18.5899557
+    lat: 47.536804, 
+    lng: 18.595262
   };
 
   const map = new google.maps.Map(
     document.getElementById("map"),
     {
-      zoom: 9,
+      zoom: 13,
       center: pozicio
     }
   );
@@ -41,11 +41,33 @@ const marker = new google.maps.Marker({
   icon: "https://maps.google.com/mapfiles/kml/shapes/homegardenbusiness.png"
 });
 
-  marker.addListener("click", () => {
-    alert("A markerre kattintottál!");
-  });
-}
+const infoWindow = new google.maps.InfoWindow({
+  content: `
+    <div>
+      <h3>Az én tanyám(molnár tanya)</h3>
+      <p>Itt jelenik meg a szöveg, amikor a jelölőre kattintasz.</p>
+    </div>
+  `
+});
 
+marker.addListener("click", () => {
+  infoWindow.open(map, marker);
+});
+const utvonal = [
+  { lat: 47.5371191, lng: 18.5899557 },
+  { lat: 47.4920336, lng: 18.6174109 }
+];
+
+const vonal = new google.maps.Polyline({
+  path: utvonal,
+  geodesic: true,
+  strokeColor: "#FF0000",
+  strokeOpacity: 1.0,
+  strokeWeight: 4
+});
+
+vonal.setMap(map);
+ }
 </script>
 
 <script async defer
