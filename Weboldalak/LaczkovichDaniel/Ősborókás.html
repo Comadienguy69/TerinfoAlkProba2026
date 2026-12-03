@@ -23,3 +23,42 @@
     map-id="DEMO_MAP_ID"
 	style="height: 500px"
 	>
+	<gmp-advanced-marker
+position="47.285785, 19.417221"
+title="CSévharaszt ősborókás"></gmp-advanced-marker>
+</gmp-map>
+
+<script>
+async function init(): Promise<void> {
+    // Request the needed libraries.
+    const [{ AdvancedMarkerElement }] = await Promise.all([
+        google.maps.importLibrary('marker'),
+        google.maps.importLibrary('maps'),
+    ]);
+    // Get the gmp-map element.
+    const mapElement = document.querySelector('gmp-map')!;
+
+    // Get the inner map.
+    const innerMap = mapElement.innerMap;
+
+    // Set map options.
+    innerMap.setOptions({
+        mapTypeControl: false,
+    });
+
+    // Add a marker positioned at the map center (Uluru).
+    new AdvancedMarkerElement({
+        map: innerMap,
+        position: mapElement.center,
+        title: 'Csévharaszt/ősborókás',
+    });
+}
+void init();
+</script>
+
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDQfIDF1PAK-7ZioLgeBTDQ3YIumDxLQds&libraries=maps,marker"
+    defer
+  ></script>
+</body>
+</HTML>
