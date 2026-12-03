@@ -51,7 +51,6 @@ const infoWindow = new google.maps.InfoWindow({
   content: `
     <div>
       <h3>Az én tanyám(molnár tanya)</h3>
-      <p>Itt jelenik meg a szöveg, amikor a jelölőre kattintasz.</p>
     </div>
   `
 });
@@ -81,7 +80,24 @@ function mutatUtvonal() {
     if (vonal) {
         vonal.setMap(null);
     }
+const otthonMarker = new google.maps.Marker({
+    position: {
+        lat: 47.4920336,
+        lng: 18.6174109
+    },
+    map: map,
+    title: "Otthonom"
+});
+
+const otthonInfo = new google.maps.InfoWindow({
+    content: "<b>Otthonom</b>"
+});
+
+otthonMarker.addListener("click", () => {
+    otthonInfo.open(map, otthonMarker);
+});
 }
+
 </script>
 
 <script async defer
